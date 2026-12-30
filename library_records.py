@@ -12,5 +12,4 @@ GROUPS = {
         'function plus(a:any,b:any){return a+b} console.log(plus("3",4)&7); console.log(sum([1,2]));')},
         {'jvm-calendar': CALENDAR, **{'jvm-' + name: ROOT / 'modules/javascript' / (name + '.c')
                                       for name in ('operands', 'operators', 'string-number')}}, tuple(REGEXP.values())),
-    'regexp': ({'regexp.ts': 'new RegExp("a").test("abc");'}, REGEXP),
 }
