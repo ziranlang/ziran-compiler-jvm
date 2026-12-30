@@ -1,4 +1,10 @@
-# JVM lookup tables
+# Shared JVM compiler support
+
+The compiler pins this repository at `shared/jvm`. Java and Kotlin use
+`../../shared/jvm/jvm.h` from their frontend directories. The shared unit
+uses compiler core headers and has no dependency on either frontend.
+
+## SDK tables
 
 Keep `src/compiler/shared/jvm/tables.bin` under the SDK root when distributing
 native or portable compilers. Java and Kotlin link `jvm.c` independently of each other.
