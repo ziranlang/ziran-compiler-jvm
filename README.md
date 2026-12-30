@@ -17,7 +17,7 @@ From the SDK root, run `python3 -B src/compiler/shared/jvm/generate.py --check`
 with the pinned Android 37.0 SDK and OpenJDK 21. Omit `--check` to regenerate
 both the data and `version.h`. The coverage readers supply class inventories,
 including inheritance and visibility. Rebuild both compilers when the digest
-changes. Run `python3 -B src/compiler/tools/test_jvm_tables.py COMPILER.zx`
+changes. Run `python3 -B src/compiler/shared/jvm/test_jvm_tables.py COMPILER.zx`
 on Linux with `strace`, the native driver and the runner built.
 
 The eight bytes `ZJVM0002` precede 64 lowercase hexadecimal SHA-256 digits.
