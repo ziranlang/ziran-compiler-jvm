@@ -13,6 +13,10 @@ The first lookup in a compilation opens the file. The source arena keeps its
 strings valid until cleanup. A missing file, a different version or a failed
 integrity check stops compilation.
 
+Run `python3 -B src/compiler/shared/jvm/generate.py --check-sdk` to check the
+packaged table against its local pin and confirm that `calendar.c` is present.
+This check needs no Android SDK or JDK.
+
 From the SDK root, run `python3 -B src/compiler/shared/jvm/generate.py --check`
 with the pinned Android 37.0 SDK and OpenJDK 21. Omit `--check` to regenerate
 both the data and `version.h`. The coverage readers supply class inventories,
