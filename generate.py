@@ -87,6 +87,13 @@ def callback_records(api, types):
         symbol = symbols.get('L' + owner + ';', '')
         edges = [api.reference_name(t) for t in api.references(methods) if t in symbols]
         records['!C' + canonical] = (''.join(parts), symbol, str(kind), *edges, '', *overloads, '')
+        # Preserve nominal parameter identity for unary Android observers.
+        # Only opaque references use the same storage in both call directions.
+        if not kind and owner.startswith('android/') and len(methods) == 1:
+            name, _, args, result = methods[0]
+            if (result == 'V' and len(args) == 1 and args[0].startswith('Landroid/')
+                    and member_type(args[0]).endswith(':never}|null')):
+                records['!L' + canonical] = (name, api.reference_name(args[0]))
     for t, method in api.FUNCTIONS.items():
         records['!C' + api.reference_name(t)] = (method, '', '0', '', '')
     for t in refs - symbols.keys() - api.FUNCTIONS.keys():
