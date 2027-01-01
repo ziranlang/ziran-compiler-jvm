@@ -43,6 +43,7 @@ extern const char jvm_network_value_support[];
 extern const char jvm_java_point_support[];
 extern const char jvm_java_text_support[];
 extern const char jvm_pipeline_support[];
+extern const char jvm_decimal_support[];
 extern const char jvm_builder_support[];
 extern const char jvm_amount_support[];
 #endif

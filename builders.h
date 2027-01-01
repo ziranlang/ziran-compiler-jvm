@@ -1,4 +1,4 @@
-const char jvm_builder_support[] =
+const char jvm_decimal_support[] =
     /* Java prints a decimal point even for whole values and uses scientific
      * notation outside [1e-3,1e7). Keep the shortest digits from the engine, but two
      * of them where a value is so small that the second one still brings it nearer. */
@@ -12,7 +12,10 @@ const char jvm_builder_support[] =
     "dot=s.indexOf('.');if(dot<0)dot=s.length;else "
     "s=s.substring(0,dot)+s.substring(dot+1);exp+=dot-1;while(s.length>1&&s.startsWith("
     "'0')){s=s.substring(1);exp--;}while(s.length>1&&s.endsWith('0'))s=s.substring(0,s."
-    "length-1);return sign+s.charAt(0)+'.'+(s.length===1?'0':s.substring(1))+'E'+exp;} "
+    "length-1);return "
+    "sign+s.charAt(0)+'.'+(s.length===1?'0':s.substring(1))+'E'+exp;} ";
+
+const char jvm_builder_support[] =
     "function $builderText(v:any):string{ "
     "if(Array.isArray(v)){let s='';for(let "
     "i=0;i<v.length;i++)s+=String.fromCharCode(v[i]);return s;} "
@@ -63,7 +66,8 @@ const char jvm_builder_support[] =
     "setCharAt(i:number,c:number){this.at(i);this.replace(i,i+1,String."
     "fromCharCode(c));} "
     "setLength(n:number){if(n<0)throw new "
-    "Error('StringIndexOutOfBoundsException: String index out of range: '+n);this.ensureCapacity(n);if(n<this.s."
+    "Error('StringIndexOutOfBoundsException: String index out of range: "
+    "'+n);this.ensureCapacity(n);if(n<this.s."
     "length)this.s=this.s.substring(0,n);else "
     "this.s+=String.fromCharCode(0).repeat(n-this.s.length);} "
     "insert(i:number,v:any,a?:number,b?:number):$Builder{let "

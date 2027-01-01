@@ -257,8 +257,12 @@ const char *jvm_calendar_source(Source *source, const char *root) {
 }
 
 const char *const *jvm_network_sources(void) {
-  static const char *const parts[] = {jvm_network_value_support, jvm_java_point_support,
-                                      jvm_java_text_support,     jvm_pipeline_support,
-                                      jvm_builder_support,       NULL};
+  static const char *const parts[] = {jvm_network_value_support,
+                                      jvm_java_point_support,
+                                      jvm_java_text_support,
+                                      jvm_pipeline_support,
+                                      jvm_decimal_support,
+                                      jvm_builder_support,
+                                      NULL};
   return parts;
 }
