@@ -1,10 +1,12 @@
 const char jvm_builder_support[] =
     /* Java prints a decimal point even for whole values and uses scientific
-     * notation outside [1e-3,1e7). Keep the shortest digits from the engine. */
+     * notation outside [1e-3,1e7). Keep the shortest digits from the engine, but two
+     * of them where a value is so small that the second one still brings it nearer. */
     "function $builderDecimal(n:number):string{if(n===0)return "
     "1/n<0?'-0.0':'0.0';if(!Number.isFinite(n))return String(n);const "
     "sign=n<0?'-':'';const value=n<0?-n:n;let "
-    "s=String(value);if(value>=0.001&&value<10000000)return "
+    "s=String(value);if(value<1e-321&&s.indexOf('.')<0)s=value.toExponential(1);"
+    "if(value>=0.001&&value<10000000)return "
     "sign+s+(value%1===0?'.0':'');const e=s.indexOf('e');let "
     "exp=e<0?0:Number(s.substring(e+1));if(e>=0)s=s.substring(0,e);let "
     "dot=s.indexOf('.');if(dot<0)dot=s.length;else "
