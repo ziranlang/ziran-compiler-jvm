@@ -2,7 +2,7 @@ static const char message_format_support[] =
     "function $msgHash(s:string):number{let h=0;for(let "
     "i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h;} "
     "function $choiceStep(x:number,up:boolean=true):number{return "
-    "$nextJava(x,up?Infinity:-Infinity,64);} "
+    "$mathNext(x,up?Infinity:-Infinity,64);} "
     "function $choiceNumber(x:number):string{if(!Number.isFinite(x))return "
     "x<0?'-∞':'∞';return $builderDecimal(x);} "
     "class $Choice { "

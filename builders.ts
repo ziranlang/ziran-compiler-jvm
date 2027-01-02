@@ -38,8 +38,25 @@ export function $builderPoint(n: number): string {
   return String.fromCharCode(55296 + (n >> 10), 56320 + (n & 1023));
 }
 export class $Builder {
-  s: string = "";
+  /** The characters, unless UNITS holds newer ones. */
+  text: string = "";
+  units: Uint16Array | null = null;
   cap: number = 16;
+  get s(): string {
+    if (this.units !== null) {
+      const units = this.units;
+      let s = "";
+      for (let k = 0; k < units.length; k += 1024)
+        s += String.fromCharCode(...units.subarray(k, k + 1024));
+      this.text = s;
+      this.units = null;
+    }
+    return this.text;
+  }
+  set s(v: string) {
+    this.text = v;
+    this.units = null;
+  }
   get $javaName(): string {
     return "java.lang.StringBuilder";
   }
@@ -57,7 +74,7 @@ export class $Builder {
     return this.s;
   }
   length(): number {
-    return this.s.length;
+    return this.text.length;
   }
   capacity(): number {
     return this.cap;
@@ -84,9 +101,12 @@ export class $Builder {
       );
   }
   at(i: number) {
-    if (i < 0 || i >= this.s.length)
+    if (i < 0 || i >= this.text.length)
       throw new Error(
-        "StringIndexOutOfBoundsException: Index " + i + " out of bounds for length " + this.s.length
+        "StringIndexOutOfBoundsException: Index " +
+          i +
+          " out of bounds for length " +
+          this.text.length
       );
   }
   substring(a: number, b: number = this.s.length): string {
@@ -98,7 +118,7 @@ export class $Builder {
   }
   charAt(i: number): number {
     this.at(i);
-    return this.s.charCodeAt(i);
+    return this.units !== null ? this.units[i] : this.text.charCodeAt(i);
   }
   getChars(a: number, b: number, d: number[], p: number) {
     this.check(a, b);
@@ -137,7 +157,17 @@ export class $Builder {
   }
   setCharAt(i: number, c: number) {
     this.at(i);
-    this.replace(i, i + 1, String.fromCharCode(c));
+    if (this.text.length < 64) {
+      this.text = this.text.substring(0, i) + String.fromCharCode(c) + this.text.substring(i + 1);
+    } else {
+      /* A loop often sets one character after the other. */
+      if (this.units === null) {
+        const units = new Uint16Array(this.text.length);
+        for (let k = 0; k < units.length; k++) units[k] = this.text.charCodeAt(k);
+        this.units = units;
+      }
+      this.units[i] = c;
+    }
   }
   setLength(n: number) {
     if (n < 0) throw new Error("StringIndexOutOfBoundsException: String index out of range: " + n);
@@ -156,7 +186,11 @@ export class $Builder {
     return this.replace(i, i, s);
   }
   append(v: any, a?: number, b?: number): $Builder {
-    return this.insert(this.s.length, v, a, b);
+    if (a !== undefined) return this.insert(this.s.length, v, a, b);
+    if (this.units !== null) this.s = this.s;
+    this.text += typeof v === "string" ? v : $builderText(v);
+    if (this.text.length > this.cap) this.ensureCapacity(this.text.length);
+    return this;
   }
   appendCodePoint(c: number): $Builder {
     return this.append($builderPoint(c));
