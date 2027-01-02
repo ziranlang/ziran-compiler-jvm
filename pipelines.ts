@@ -68,6 +68,9 @@ export class $Statistics {
 export class $OptionalValue {
   kind: string;
   v: any;
+  get $javaName(): string {
+    return "java.util.Optional" + this.kind;
+  }
   constructor(kind: string, v: any) {
     this.kind = kind;
     this.v = v;

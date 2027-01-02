@@ -157,6 +157,9 @@ export class $JavaURI {
   query: any = null;
   frag: any = null;
   ssp: string = "";
+  get $javaName(): string {
+    return "java.net.URI";
+  }
   constructor(...args: any[]) {
     this.parse($uriBuild(args));
   }
@@ -400,6 +403,9 @@ export class $JavaURL {
   }
   u: $JavaURI;
   protocol: string;
+  get $javaName(): string {
+    return "java.net.URL";
+  }
   constructor(...args: any[]) {
     let uri: any = null;
     if (args.length === 1) uri = $urlOf(args[0]);

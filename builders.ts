@@ -40,6 +40,9 @@ export function $builderPoint(n: number): string {
 export class $Builder {
   s: string = "";
   cap: number = 16;
+  get $javaName(): string {
+    return "java.lang.StringBuilder";
+  }
   constructor(v: any = "") {
     if (v === null) throw new Error("NullPointerException");
     if (typeof v === "number") {
@@ -209,5 +212,12 @@ export class $Builder {
     }
     this.s = r;
     return this;
+  }
+}
+
+/** StringBuffer, which only differs by its name: a program has one thread at a time. */
+export class $Buffer extends $Builder {
+  get $javaName(): string {
+    return "java.lang.StringBuffer";
   }
 }
