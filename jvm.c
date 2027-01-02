@@ -5,10 +5,6 @@
 #include <string.h>
 #include "tables.h"
 #include "monitors.h"
-#include "network_values.h"
-#include "java_text.h"
-#include "pipelines.h"
-#include "builders.h"
 #include "amounts.h"
 #include "time_enums.h"
 #include "chronology.h"
@@ -254,15 +250,4 @@ const char *jvm_calendar_source(Source *source, const char *root) {
                 "%simport {java_epoch as $epoch,java_civil as $civil,java_month_length "
                 "as $monthLength} from \"%s/src/compiler/shared/jvm/calendar.c\"; %s  ",
                 jvm_enum_source(&j), root, body);
-}
-
-const char *const *jvm_network_sources(void) {
-  static const char *const parts[] = {jvm_network_value_support,
-                                      jvm_java_point_support,
-                                      jvm_java_text_support,
-                                      jvm_pipeline_support,
-                                      jvm_decimal_support,
-                                      jvm_builder_support,
-                                      NULL};
-  return parts;
 }

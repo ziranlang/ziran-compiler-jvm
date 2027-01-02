@@ -37,13 +37,6 @@ const char *jvm_enum_member(Jvm *, const char *owner, const char *field);
 const char *jvm_enum_source(Jvm *);
 const char *jvm_calendar(Jvm *, int epoch_only);
 const char *jvm_calendar_source(Source *, const char *root);
-const char *const *jvm_network_sources(void);
 extern const char jvm_monitors[];
-extern const char jvm_network_value_support[];
-extern const char jvm_java_point_support[];
-extern const char jvm_java_text_support[];
-extern const char jvm_pipeline_support[];
-extern const char jvm_decimal_support[];
-extern const char jvm_builder_support[];
 extern const char jvm_amount_support[];
 #endif
